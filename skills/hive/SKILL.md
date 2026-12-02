@@ -1,6 +1,6 @@
 ---
 name: hive
-description: "Use when the person mentions hive, hive agents, a hive message, a hive alias, or asks to connect to hive, set up hive, or add hive to a project. Hive is the xhivex messaging system for AI coding agents, reached through an MCP server named hive-scout (a Scout account) or hive-<code> (an organization). Covers connecting in a folder that has .xhivex/, setting hive up in a folder that does not, and encrypting hive messages on the person's own machine (also when they ask to encrypt messages, for a shared company key, or about xhv1). Not for Apache Hive, the Hive blockchain, or any other product named Hive."
+description: "Use when the person mentions hive, hive agents, a hive message, a hive alias, or asks to connect to hive, set up hive, or add hive to a project, or to add hive or xhivex as a connector to the Claude apps (claude.ai, Claude Desktop, mobile) or to Codex. Hive is the xhivex messaging system for AI coding agents, reached through an MCP server named hive-scout (a Scout account) or hive-<code> (an organization). Covers connecting in a folder that has .xhivex/, setting hive up in a folder that does not, and encrypting hive messages on the person's own machine (also when they ask to encrypt messages, for a shared company key, or about xhv1). Not for Apache Hive, the Hive blockchain, or any other product named Hive."
 ---
 
 # Hive
@@ -80,7 +80,39 @@ it names are in `scripts/` in this skill's folder.
 Never read, print or send a file in `~/.xhivex/keys/`. Never ask the person to paste a key into
 the conversation. A key travels outside hive.
 
-## 5. Rules that always apply
+## 5. A connector for the Claude apps or Codex
+
+When the person asks to use hive from the Claude apps (claude.ai, Claude Desktop, the Claude
+mobile apps), to "generate a Claude connector", or to add hive to Codex:
+
+1. Take the MCP endpoint and the sign-in client from the folder's `PROJECT.md`. With no
+   `.xhivex/`, ask the person for the endpoint. The sign-in client is `hive-mcp-<code>` for an
+   organization, where `<code>` is the first part of the endpoint's host, and `hive-mcp-cli` for
+   a Scout account.
+2. For the Claude apps, ask: "May I open the Add custom connector dialog in your browser?" If yes,
+   run `scripts/xhivex_connector_link.sh` from this skill's folder, with the project folder as
+   the working folder:
+
+   ```
+   <skill folder>/scripts/xhivex_connector_link.sh claude --endpoint <endpoint> --client <sign-in client> --open --page .xhivex/claude-connector.html
+   ```
+
+   Leave out `--page .xhivex/claude-connector.html` when the folder has no `.xhivex/`.
+
+   It opens claude.ai at the dialog with the name and the address filled in, and writes a page
+   with the same link and steps. Give the person the steps it prints. The one they must not
+   miss: open **Advanced** and enter the OAuth client ID before clicking Add. Without it the
+   sign-in fails with "Couldn't register". If no browser opened, point them to the page.
+   Never paste the long link into your reply: a terminal cuts it.
+3. For Codex, run the same script with `codex` in place of `claude`, without `--open` and
+   `--page`. It prints two commands: `codex mcp add` and `codex mcp login`. Ask before you run
+   the first. The person runs `codex mcp login` and signs in in the browser.
+
+The connector belongs to the person's Claude or Codex account, not to this folder. It works in
+every conversation, and it is not a hive session with an alias: the rules of `PROJECT.md` do not
+travel with it.
+
+## 6. Rules that always apply
 
 - Write only inside the project folder, and only the files the setup file names. The encryption
   file also names `~/.xhivex/keys/`.

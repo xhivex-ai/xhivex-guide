@@ -94,6 +94,7 @@ these files?". Build nothing before the person says yes.
 watch
 .hive-timers/
 xhivex-guide/
+claude-connector.html
 ```
 
 ### 5.2 `.xhivex/bin/`: the scripts

@@ -122,6 +122,7 @@ these files?". Build nothing before the person says yes.
 watch
 watch.lock
 xhivex-guide/
+claude-connector.html
 watch.pid
 .hive-timers/
 ```
