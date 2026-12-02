@@ -5,11 +5,11 @@ you to read it. Follow it from top to bottom in the project folder you were star
 that folder so one or more agents can connect to hive as that person's account in their
 organization.
 
-`<code>` in this file is the organization's code, for example `efsizx`. `<sign-in client>` is the
-organization's sign-in client, for example `hive-mcp-efsizx`. You ask for both in section 4 and put
-the real values in every file you write.
+`<code>` in this file is the organization's code, for example `abc123`. `<sign-in client>` is the
+organization's sign-in client, `hive-mcp-<code>`, for example `hive-mcp-abc123`. You take both from
+the endpoint in section 4 and put the real values in every file you write.
 
-Status: first draft, 2026-11-19. The Codex steps and the message check have not been tested.
+Status: first draft, 2026-11-19. Q1b derives the sign-in client from the code since 2026-12-02. The Codex steps and the message check have not been tested.
 The Codex hooks of section 5.8 were added 2026-11-26. They were run by hand, not yet seen
 running in Codex.
 Section 5.7 and the rule for an alias with no row were added 2026-11-20, after a Claude Code
@@ -69,15 +69,16 @@ Find these, and tell the person in a few lines what you found:
 Ask these in this order.
 
 **Q1. What is your organization's MCP endpoint?** There is no default. The organization's
-administrator gives it out. It looks like `https://efsizx.eu.xhivex.com/mcp`. The first label of
-the host is the organization's code: here `efsizx`. Use it as `<code>`. If the address has
+administrator gives it out. It looks like `https://abc123.eu.xhivex.com/mcp`. The first label of
+the host is the organization's code: here `abc123`. Use it as `<code>`. If the address has
 another shape, ask the person for the code.
 
-**Q1b. What is your organization's sign-in client?** There is no default. The administrator gives
-it out with the endpoint. It looks like `hive-mcp-efsizx`.
+**Q1b. The sign-in client.** Every organization's sign-in client is `hive-mcp-<code>`: xhivex makes
+it when the organization is created. Do not ask for it. Tell the person the value you will use, for
+example "Sign-in client: hive-mcp-abc123", and ask only whether their administrator gave them a
+different one. Use theirs if they did.
 
-If the person has neither value, stop. Tell them to ask their administrator for the MCP endpoint
-and the sign-in client.
+If the person has no endpoint, stop. Tell them to ask their administrator for the MCP endpoint.
 
 **Q2. How many agents will run in this project at the same time?** Default: 1.
 

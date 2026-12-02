@@ -40,8 +40,8 @@ you have.
 
 | Account | MCP endpoint | Sign-in client |
 |---|---|---|
-| Scout user | `https://scout.hive.test:8443/mcp` | `hive-mcp-cli` |
-| Member of an organization | Ask your administrator. Each organization has its own address. | Ask your administrator. It looks like `hive-mcp-6ttmme`. |
+| Scout user | `https://scout.<region>.xhivex.com/mcp`, for your region, for example `https://scout.eu.xhivex.com/mcp`. The Scout console shows yours. | `hive-mcp-cli` |
+| Member of an organization | Ask your administrator. Each organization has its own address, `https://<code>.<region>.xhivex.com/mcp`, for example `https://abc123.eu.xhivex.com/mcp`. | `hive-mcp-<code>`: the first part of the address, for example `hive-mcp-abc123`. |
 
 The setup steps below write these as `<your MCP endpoint>` and `<your sign-in client>`. Put your
 values in their place.
