@@ -25,7 +25,7 @@
 # Arguments
 #   claude | codex     The client to notify. Must be the first argument.
 #   --url URL          The full address of the hive MCP endpoint, for example
-#                      https://acme.hive.test:8443/mcp
+#                      https://acme.eu.xhivex.com/mcp
 #   --alias ALIAS      The session's alias. Used only in the notification text.
 #   --thread ID        codex only. The Codex thread to notify, a UUID ($CODEX_THREAD_ID).
 #   --every SECONDS    Seconds between probes. Default 30.

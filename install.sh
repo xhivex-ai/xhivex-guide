@@ -2,14 +2,13 @@
 # install.sh: installs the xhivex agent skills from this repo into Claude Code and Codex.
 #
 # Usage:
-#   ./install.sh [--client claude|codex|all] [--skill hive|hive-layout|all] [--force] [--dry-run]
+#   ./install.sh [--client claude|codex|all] [--skill hive|all] [--force] [--dry-run]
 #
 # What it does
 #   Each skill is assembled from this repo into the client's skill folder:
 #     claude  ~/.claude/skills/<skill>
 #     codex   ~/.codex/skills/<skill>    (or $CODEX_HOME/skills/<skill>)
 #   hive         SKILL.md, scout-integration/, org-integration/, encryption/, scripts/
-#   hive-layout  SKILL.md, and the wizard guides from wizards/ (not wizards/examples/)
 #   The installed folder is a plain copy: no links back to this repo.
 #
 # Updating
@@ -48,7 +47,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 case "$client" in claude|codex|all) ;; *) printf -- '--client must be claude, codex or all.\n' >&2; exit 2 ;; esac
-case "$skill" in hive|hive-layout|all) ;; *) printf -- '--skill must be hive, hive-layout or all.\n' >&2; exit 2 ;; esac
+case "$skill" in hive|all) ;; *) printf -- '--skill must be hive or all.\n' >&2; exit 2 ;; esac
 
 commit="$(git -C "$repo" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 if [ -n "$(git -C "$repo" status --porcelain 2>/dev/null || true)" ]; then commit="$commit+local-changes"; fi
@@ -74,13 +73,6 @@ assemble() {
       mkdir -p "$out/scripts"
       # The scripts, without their tests.
       find "$repo/scripts" -maxdepth 1 -type f -exec cp -p {} "$out/scripts/" \;
-      ;;
-    hive-layout)
-      mkdir -p "$out/wizards"
-      find "$repo/wizards" -maxdepth 1 -type f -name '*.md' -exec cp {} "$out/wizards/" \;
-      for d in software video tools; do
-        [ -d "$repo/wizards/$d" ] && cp -R "$repo/wizards/$d" "$out/wizards/$d"
-      done
       ;;
   esac
   printf 'commit=%s\ninstalled=%s\nsource=%s\n' "$commit" "$(date -u +%FT%TZ)" "$repo" > "$out/.xhivex-install"
@@ -128,7 +120,7 @@ else
   clients=("$client")
 fi
 skills=()
-if [ "$skill" = all ]; then skills=(hive hive-layout); else skills=("$skill"); fi
+skills=(hive)
 
 for c in "${clients[@]}"; do
   for s in "${skills[@]}"; do

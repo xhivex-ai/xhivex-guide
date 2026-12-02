@@ -9,15 +9,6 @@ organization.
 organization's sign-in client, `hive-mcp-<code>`, for example `hive-mcp-abc123`. You take both from
 the endpoint in section 4 and put the real values in every file you write.
 
-Status: first draft, 2026-11-19. Q1b derives the sign-in client from the code since 2026-12-02. The Codex steps and the message check have not been tested.
-The Codex hooks of section 5.8 were added 2026-11-26. They were run by hand, not yet seen
-running in Codex.
-Section 5.7 and the rule for an alias with no row were added 2026-11-20, after a Claude Code
-session on a Scout account in automatic permission mode had a `hive_publish` refused as
-"unsanctioned communication" and asked the person before a reply to their own session. The send
-went through once the person had approved it in the conversation. The permission rule of section
-5.7 has not been tested yet.
-
 ## 1. Rules for you while you follow this file
 
 - Ask one question at a time. Show the default in brackets. Wait for the answer. An empty answer
@@ -87,7 +78,7 @@ If the person has no endpoint, stop. Tell them to ask their administrator for th
 1. *Which client?* `claude` or `codex`. Default: the client you are.
 2. *Which alias?* Default: `<folder>_<client>` for the first agent of that client, then
    `<folder>_<client>_2`, `<folder>_<client>_3`. Example: in a folder named `tfs`, the defaults
-   are `tfs_claude`, `tfs_claude_2`, `tfs_codex`. The person may type any other alias.
+   are `myapp_claude`, `myapp_claude_2`, `myapp_codex`. The person may type any other alias.
 
 An alias must be 1 to 64 characters. Use letters, digits, `_` and `-` only, because the alias is
 also a folder name. No two agents in the project may have the same alias.
@@ -102,6 +93,7 @@ these files?". Build nothing before the person says yes.
 ```
 watch
 .hive-timers/
+xhivex-guide/
 ```
 
 ### 5.2 `.xhivex/bin/`: the scripts

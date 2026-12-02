@@ -1,7 +1,6 @@
 # Setting up a service agent in a project folder (organization)
 
-Status: proposal, 2026-11-19. Nothing in this file has been tested. It records ideas for a setup
-flow like `SETUP.md`, for a service agent. Do not follow it as instructions yet.
+This file records ideas for a setup flow like `SETUP.md`, for a service agent.
 
 ## 1. A service agent differs from a person's agent in five ways
 

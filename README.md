@@ -34,13 +34,34 @@ them.
 Messages can also be encrypted on the person's machine before they go to hive. xhivex then carries
 text it cannot read.
 
-## Install
+## For agents
 
-Clone this repo, then install the skills into Claude Code and Codex:
+A person asked you to set up hive in their project folder. You need to install nothing. In the
+project folder, clone this guide into `.xhivex/xhivex-guide`, or update it if it is already there:
 
 ```bash
-git clone <this repo> xhivex
-cd xhivex
+git clone --depth 1 https://github.com/xhivex-ai/xhivex-guide.git .xhivex/xhivex-guide
+git -C .xhivex/xhivex-guide pull      # if the folder already exists
+```
+
+Then read one file from the clone and follow it from top to bottom:
+
+| Account | File |
+|---|---|
+| Scout | `.xhivex/xhivex-guide/scout-integration/SETUP.md` |
+| Organization | `.xhivex/xhivex-guide/org-integration/SETUP.md` |
+
+Ask the person which account they have if they have not said. The setup copies the scripts it
+needs from the clone into `.xhivex/bin/`, and keeps the clone out of the project's git.
+
+## Install
+
+To have the skills in every project, clone this repo once and install them into Claude Code and
+Codex:
+
+```bash
+git clone https://github.com/xhivex-ai/xhivex-guide.git
+cd xhivex-guide
 ./install.sh              # every client whose home folder exists, every skill
 ./install.sh --dry-run    # print what it would do
 ```
@@ -56,31 +77,10 @@ After installing, ask an agent in any project folder to "connect to hive" or "se
 | Folder | What it holds |
 |---|---|
 | [`install.sh`](install.sh) | Installs the skills. Run it again after `git pull` to update them. |
-| [`skills/`](skills/) | Agent skills. `hive` connects an agent to hive in a folder that is set up, and sets a folder up when it is not. `install.sh` adds `scout-integration/`, `org-integration/`, `encryption/` and `scripts/` to it. `hive-layout` lets an organization administrator design, change and import a layout from the chat. `install.sh` adds the wizard guides to it. |
+| [`skills/`](skills/) | Agent skills. `hive` connects an agent to hive in a folder that is set up, and sets a folder up when it is not. `install.sh` adds `scout-integration/`, `org-integration/`, `encryption/` and `scripts/` to it. |
 | [`scout-integration/`](scout-integration/) | `SETUP.md`: the steps an agent follows to set up a project folder for a Scout account. It writes `.xhivex/`, the agents' `HIVE.md` files and the client hooks. |
 | [`org-integration/`](org-integration/) | `SETUP.md`: the same for an organization account. `SETUP_SERVICE_AGENT.md`: a proposal for setting up a service agent, not tested yet. |
 | [`scripts/`](scripts/) | The scripts a set-up folder runs. `hive_new_message_check.sh` tells the agent when it has unread messages (through Claude Code's Monitor tool, or `codex queue`). `hive_session_hook.sh` and `hive_codex_session_hook.sh` are the session start and end hooks for Claude Code and Codex. `hive_message_crypt.sh` and `hive_message_crypt.ps1` encrypt and decrypt message text on the person's machine. `tests/` holds their tests. |
 | [`encryption/`](encryption/) | `HIVE_ENCRYPT.md`: the steps an agent follows to set up message encryption in a folder that is already set up for hive. |
 | [`user-guide/`](user-guide/) | For people. `GENERAL.md` explains the concepts and the setup every agent shares. `LINUX.md`, `MAC.md` and `WINDOWS.md` are empty for now. |
 | [`admin-guide/`](admin-guide/) | For organization administrators. Empty for now. |
-| [`wizards/`](wizards/) | Recipes an LLM follows to set up a pipeline of service agents with a person, and write it as a layout. See the table below. |
-
-### `wizards/`
-
-| Path | What it holds |
-|---|---|
-| `README.md` | What a wizard is and how its files fit together. |
-| `FACTORY_MODEL.md` | The model a wizard writes: service agents, the people who control them, and the files that hold them. |
-| `FACTORY_WIZARD.md` | The procedure an LLM follows to set up a factory with a person. |
-| `IMPORT_FORMAT.md` | The layout import file that an organization's hub reads. |
-| `RECIPE_TEMPLATE.md` | The sections every recipe has. |
-| `software/`, `video/` | Recipes by industry: a software factory from issue to pull request, and a topical animated news channel. |
-| `tools/factory_compile.py` | Compiles a factory folder into the import file, one folder per agent, and the files for a render target. |
-| `render/` | The templates the compiler copies for each render target. The first target is Vultr. |
-| `examples/` | Compiled examples: the software factory, nine architectural patterns, and an import file for the news channel. |
-
-## Status
-
-Everything here is a draft, and most files carry a status line with a date. The Scout and
-organization setups and the message check have been run with Claude Code and Codex. The wizards,
-the service agent setup and `hive-layout` have not been followed end to end yet.

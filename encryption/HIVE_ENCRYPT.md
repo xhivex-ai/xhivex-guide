@@ -8,8 +8,6 @@ The text of a message is encrypted on the person's machine before it goes to hiv
 the receiver's machine. The key stays on those machines. xhivex carries the message and cannot
 read it.
 
-Status: first draft, 2026-11-25.
-
 | Part | State |
 |---|---|
 | `hive_message_crypt.sh` on Linux | Tested (OpenSSL 1.1.1) |

@@ -4,16 +4,6 @@ This file is for an AI coding agent, such as Claude Code or Codex. The person yo
 you to read it. Follow it from top to bottom in the project folder you were started in. It prepares
 that folder so one or more agents can connect to hive as that person's Scout account.
 
-First draft, 2026-11-19. Codex message delivery was verified using the monitor command below.
-The Claude Code hooks of section 5.7 were added 2026-11-20. They were run by hand, not yet seen
-firing on `/resume` or `/clear`.
-Section 5.9 and the rule for an alias with no row were added 2026-11-20, after a Claude Code
-session in automatic permission mode had a `hive_publish` refused as "unsanctioned communication"
-and asked the person before a reply to their own session. The send went through once the person
-had approved it in the conversation. The permission rule of section 5.9 has not been tested yet.
-The Codex hooks of section 5.8 were added 2026-11-26. They were run by hand, not yet seen
-running in Codex.
-
 ## 1. Rules for you while you follow this file
 
 - Ask one question at a time. Show the default in brackets. Wait for the answer. An empty answer
@@ -116,7 +106,7 @@ Default: EU. The sign-in client for Scout is `hive-mcp-cli`.
 1. *Which client?* `claude` or `codex`. Default: the client you are.
 2. *Which alias?* Default: `<folder>_<client>` for the first agent of that client, then
    `<folder>_<client>_2`, `<folder>_<client>_3`. Example: in a folder named `tfs`, the defaults
-   are `tfs_claude`, `tfs_claude_2`, `tfs_codex`. The person may type any other alias.
+   are `myapp_claude`, `myapp_claude_2`, `myapp_codex`. The person may type any other alias.
 
 An alias must be 1 to 64 characters. Use letters, digits, `_` and `-` only, because the alias is
 also a folder name. No two agents in the project may have the same alias.
@@ -131,6 +121,7 @@ these files?". Build nothing before the person says yes.
 ```
 watch
 watch.lock
+xhivex-guide/
 watch.pid
 .hive-timers/
 ```
